@@ -2,7 +2,7 @@
 
 [![CI and unity-test](https://github.com/DrGebb/STM32H750-OV7725-Camera-Stack/actions/workflows/ci.yml/badge.svg)](https://github.com/DrGebb/STM32H750-OV7725-Camera-Stack/actions/workflows/ci.yml)
 ![CMSIS-Toolbox](https://img.shields.io/badge/CMSIS--Toolbox-2.16.0-0091BD)
-[![Tests](https://img.shields.io/badge/Unity%20Tests-61%2F61%20PASS%20(FVP%20M7)-2EA44F)](https://github.com/_USER/_REPO/actions)
+[![Tests](https://img.shields.io/badge/Unity%20Tests-61%2F61%20PASS%20(FVP%20M7)-2EA44F)](https://github.com/DrGebb/STM32H750-OV7725-Camera-Stack/actions/runs/51585228539/attempts/1#summary-159436909970)
 ![Target](https://img.shields.io/badge/Target-STM32H750VBT6-03234B)
 
 A layered, hardware-independent **C11** camera core for the **OmniVision OV7725** CMOS camera sensor targeting the **STM32H750VBT6** (`WeAct MiniSTM32H750`) using **direct CMSIS register access (no HAL in the camera stack)**, **Keil RTX5 (CMSIS-RTOS2)**, **61 Unity unit tests running on Arm FVP Cortex-M7**, and a two-stage **GitHub Actions CI** pipeline.
@@ -185,7 +185,7 @@ Application / Consumers:  [ ST7735 Preview ]   [ Future: NN / USB / ETH ]
 
 * **Environment:** VS Code (Keil MDK v6)
 * **Toolchain:** Arm Compiler for Embedded 6.24 (`AC6 V6.24.0`, `armclang` / `armlink`)
-* **Build System:** CMSIS-Toolbox `2.12.0` (`csolution` / `cbuild`, CMake + Ninja managed via `vcpkg-configuration.json`)
+* **Build System:** CMSIS-Toolbox `2.16.0` (`csolution` / `cbuild`, CMake + Ninja managed via `vcpkg-configuration.json`)
 * **Target MCU & Board:** `STM32H750VBT6` (LQFP100, Arm Cortex-M7, 128 KB Internal Flash, 512 KB AXI SRAM + 288 KB D2 SRAM + 64 KB D3 SRAM + 128 KB DTCM, WeAct MiniSTM32H750)
   * **Clock Tree:** `SYSCLK = 150 MHz`, `HSE = 25 MHz`, `HCLK / AXI = 150 MHz`, `APB1 / APB2 = 75 MHz` (`APB1/2 Timers = 150 MHz`)
   * **Camera Bus (`DCMI` + `DMA1_Stream0`):** 8-bit parallel (`AF13`), hardware sync (`HREF`/`VSYNC`), `DMAMUX1` request `75`, 32-bit word P2M, 4-word FIFO + `INCR4` memory burst, High priority
