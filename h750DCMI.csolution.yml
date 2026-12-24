@@ -1,0 +1,77 @@
+# A solution is a collection of related projects that share same base configuration.
+solution:
+  created-for: CMSIS-Toolbox@2.16.0
+  cdefault: # use CMSIS-Toolbox default Compiler options
+
+  # Compilers that can be selected
+  select-compiler:
+    - compiler: AC6
+    - compiler: GCC
+    - compiler: IAR
+    - compiler: CLANG
+
+  # List of miscellaneous tool-specific controls
+  misc:
+    - for-compiler: AC6 # GDB requires DWARF 5, remove when using uVision Debugger
+      C-CPP:
+        - -gdwarf-5
+      ASM:
+        - -gdwarf-5
+
+  # List the packs that define the device and/or board.
+  packs:
+    - pack: ARM::CMSIS
+    - pack: Keil::STM32H7xx_DFP@4.1.3
+      for-context: +STM32H750VBTx
+
+    #fvp
+    - pack: Keil::V2M-MPS2_CMx_BSP
+      for-context: +FVP_M7
+
+  # List different hardware targets that are used to deploy the solution.
+  target-types:
+    - type: STM32H750VBTx
+      device: STM32H750VBTx
+      target-set:
+        - set:
+          images:
+            - project-context: h750DCMI.Release
+          debugger:
+            name: CMSIS-DAP@pyOCD
+            clock: 10000000
+            protocol: swd
+
+    - type: FVP_M7
+      device: ARM::CMSDK_CM7_DP_VHT
+      target-set:
+        - set:
+          debugger:
+            name: Arm-FVP
+            model: FVP_MPS2_Cortex-M7
+            config-file: ./CamTest/fvp_config.txt
+          images:
+            - project-context: CameraTests.Debug
+
+  # List of different build configurations.
+  build-types:
+    - type: Debug
+      debug: on
+      optimize: none
+      misc:
+        - for-compiler: AC6
+          C:
+            - -funwind-tables # ensure reliable stack unwinding with GDB
+
+    - type: Release
+      debug: off
+      optimize: size
+      link-time-optimize: true
+
+  # List related projects.
+  projects:
+    - project: h750DCMI/h750DCMI.cproject.yml
+      for-context: +STM32H750VBTx
+
+    - project: ./CamTest/CameraTests.cproject.yml
+      for-context: +FVP_M7
+  compiler: AC6

@@ -1,0 +1,17 @@
+cbuild-pack:
+  resolved-packs:
+    - resolved-pack: ARM::CMSIS@6.4.0
+      selected-by-pack:
+        - ARM::CMSIS
+    - resolved-pack: ARM::CMSIS-RTX@5.9.1
+      selected-by-pack:
+        - ARM::CMSIS-RTX
+    - resolved-pack: Arm-Packs::Unity@1.0.0
+      selected-by-pack:
+        - Arm-Packs::Unity
+    - resolved-pack: Keil::STM32H7xx_DFP@4.1.3
+      selected-by-pack:
+        - Keil::STM32H7xx_DFP@4.1.3
+    - resolved-pack: Keil::V2M-MPS2_CMx_BSP@1.8.2
+      selected-by-pack:
+        - Keil::V2M-MPS2_CMx_BSP

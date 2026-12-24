@@ -1,0 +1,12 @@
+layer:
+  description: Hardware-independent OV7725 camera driver core
+
+  add-path:
+    - ./inc
+
+  groups:
+    - group: OV7725 Core
+      files:
+        - file: ./src/cam_frame_pool.c
+        - file: ./src/ov7725.c
+        - file: ./src/cam_service.c

@@ -1,0 +1,10 @@
+[2026-12-22 06:48:51.078] stm32CubeMX.writeMXdeviceH.func1: warning: failed to open peripheral source 'C:/Users/DrGebb/Documents/AfterPause/h750DCMI/STM32CubeMX/STM32H750VBTx/STM32CubeMX/Src/spi.c' for 'SPI4': open C:/Users/DrGebb/Documents/AfterPause/h750DCMI/STM32CubeMX/STM32H750VBTx/STM32CubeMX/Src/spi.c: The system cannot find the file specified.
+[2026-12-22 06:48:51.093] info: cgen.yml is already up-to-date
+[2026-12-22 06:48:58.422] info: cgen.yml is already up-to-date
+[2026-12-22 06:49:00.562] info: cgen.yml generated successfully
+[2026-12-22 06:49:01.731] info: cgen.yml is already up-to-date
+[2026-12-22 06:49:25.645] info: cgen.yml is already up-to-date
+[2026-12-22 06:49:27.559] stm32CubeMX.writeMXdeviceH.func1: warning: failed to open peripheral source 'C:/Users/DrGebb/Documents/AfterPause/h750DCMI/STM32CubeMX/STM32H750VBTx/STM32CubeMX/Src/spi.c' for 'SPI4': open C:/Users/DrGebb/Documents/AfterPause/h750DCMI/STM32CubeMX/STM32H750VBTx/STM32CubeMX/Src/spi.c: The system cannot find the file specified.
+[2026-12-22 06:49:27.573] info: cgen.yml generated successfully
+[2026-12-22 06:49:28.666] stm32CubeMX.writeMXdeviceH.func1: warning: failed to open peripheral source 'C:/Users/DrGebb/Documents/AfterPause/h750DCMI/STM32CubeMX/STM32H750VBTx/STM32CubeMX/Src/spi.c' for 'SPI4': open C:/Users/DrGebb/Documents/AfterPause/h750DCMI/STM32CubeMX/STM32H750VBTx/STM32CubeMX/Src/spi.c: The system cannot find the file specified.
+[2026-12-22 06:49:28.673] info: cgen.yml is already up-to-date

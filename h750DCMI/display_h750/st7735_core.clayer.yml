@@ -1,0 +1,15 @@
+layer:
+  description: Hardware-independent ST7735 driver core
+
+
+  add-path:
+    - ./inc
+
+  groups:
+    - group: ST7735 Core
+      files:
+        - file: ./src/st7735.c
+        - file: ./src/st7735_fonts.c
+        - file: ./src/st7735_gfx.c
+        - file: ./src/st7735_draw.c
+        - file: ./src/st7735_ui.c

@@ -1,0 +1,231 @@
+name: CI and unity-test
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  CMSIS_PACK_ROOT: /home/runner/.cache/arm/packs
+
+jobs:
+  # ---------------------------------------------------------------------------
+  # Stage 1: Build and execute Unity tests on Arm FVP Cortex-M7
+  # ---------------------------------------------------------------------------
+
+  unit-tests:
+    name: Unit Tests (FVP Cortex-M7)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    permissions:
+      contents: read
+      checks: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Install system libraries for AC6 and FVP
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libtinfo6 libatomic1
+
+      - name: Cache CMSIS packs
+        uses: actions/cache@v6
+        with:
+          path: ${{ env.CMSIS_PACK_ROOT }}
+          key: cmsis-packs-${{ runner.os }}-${{ hashFiles('*.cbuild-pack.yml') }}
+          restore-keys: |
+            cmsis-packs-${{ runner.os }}-
+
+      - name: Setup CMSIS tools via vcpkg
+        uses: ARM-software/cmsis-actions/vcpkg@v1
+        with:
+          config: ./vcpkg-configuration.json
+          cache: vcpkg-${{ runner.os }}
+
+      # Uses free MDK-Community license (non-commercial).
+      # For commercial use, pass: code: ${{ secrets.ARM_UBL_ACTIVATION_CODE }}
+      - name: Activate Arm license (MDK-Community)
+        uses: ARM-software/cmsis-actions/armlm@v1
+
+      - name: Ensure CMSIS pack index
+        run: |
+          if [ ! -f "${CMSIS_PACK_ROOT}/.Web/index.pidx" ]; then
+            cpackget init https://www.keil.com/pack/index.pidx
+          fi
+
+      - name: Build CameraTests.Debug+FVP_M7
+        run: |
+          cbuild h750DCMI.csolution.yml \
+            --context CameraTests.Debug+FVP_M7 \
+            --packs --frozen-packs --rebuild
+
+      - name: Set up Python 3.11 for FVP
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+
+      - name: Run Unity tests on FVP_MPS2_Cortex-M7
+        run: |
+          set -euo pipefail
+
+          FVP_REAL="$(readlink -f "$(command -v FVP_MPS2_Cortex-M7)")"
+          FVP_ENC="$(find "$(dirname "${FVP_REAL}")/.." -maxdepth 6 \
+            -path "*/python3.11/encodings/__init__.py" 2>/dev/null | head -n 1 || true)"
+
+          if [ -n "${FVP_ENC}" ]; then
+            export PYTHONHOME="$(dirname "$(dirname "$(dirname "$(dirname "${FVP_ENC}")")")")"
+          else
+            export PYTHONHOME="$(python3 -c 'import sys; print(sys.base_prefix)')"
+          fi
+
+          echo "Using PYTHONHOME=${PYTHONHOME}"
+
+          FVP_MPS2_Cortex-M7 \
+            -f ./CamTest/fvp_config.txt \
+            --simlimit 60 \
+            -a out/CameraTests/FVP_M7/Debug/CameraTests.axf \
+            2>&1 | tr -d '\r' | tee fvp_test.log
+
+          if grep -qE ":FAIL|FAIL$" fvp_test.log; then
+            echo "::error::Unity reported failing tests!"
+            exit 1
+          fi
+
+          if ! grep -qE "^[1-9][0-9]* Tests 0 Failures" fvp_test.log || ! grep -qE "^OK$" fvp_test.log; then
+            echo "::error::Unity summary ('N Tests 0 Failures' and 'OK') not found!"
+            exit 1
+          fi
+
+          echo "Unit tests passed!"
+
+      - name: Convert Unity log to JUnit XML
+        if: ${{ !cancelled() }}
+        run: |
+          if [ -f fvp_test.log ]; then
+            python3 scripts/unity_to_junit.py fvp_test.log fvp_test.xml
+          else
+            echo "::warning::fvp_test.log not found, skipping JUnit conversion"
+          fi
+
+      - name: Publish JUnit Test Report
+        if: ${{ !cancelled() }}
+        uses: mikepenz/action-junit-report@v6
+        with:
+          report_paths: fvp_test.xml
+          check_name: Unity Unit Tests (FVP)
+          require_tests: true
+          job_summary: true
+          detailed_summary: true
+          include_passed: true
+          include_skipped: true
+          fail_on_failure: true
+
+      - name: Upload FVP test log and JUnit XML
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: fvp-unit-test-log
+          path: |
+            fvp_test.log
+            fvp_test.xml
+          if-no-files-found: warn
+          retention-days: 14
+
+  # ---------------------------------------------------------------------------
+  # Stage 2: Build Release firmware ONLY if Stage 1 succeeded
+  # ---------------------------------------------------------------------------
+
+  build-firmware:
+    name: Build Firmware (STM32H750VBTx Release)
+    needs: unit-tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Install system libraries for AC6
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libtinfo6 libatomic1
+
+      - name: Cache CMSIS packs
+        uses: actions/cache@v6
+        with:
+          path: ${{ env.CMSIS_PACK_ROOT }}
+          key: cmsis-packs-${{ runner.os }}-${{ hashFiles('*.cbuild-pack.yml') }}
+          restore-keys: |
+            cmsis-packs-${{ runner.os }}-
+
+      - name: Setup CMSIS tools via vcpkg
+        uses: ARM-software/cmsis-actions/vcpkg@v1
+        with:
+          config: ./vcpkg-configuration.json
+          cache: vcpkg-${{ runner.os }}
+
+      - name: Activate Arm license (MDK-Community)
+        uses: ARM-software/cmsis-actions/armlm@v1
+
+      - name: Ensure CMSIS pack index
+        run: |
+          if [ ! -f "${CMSIS_PACK_ROOT}/.Web/index.pidx" ]; then
+            cpackget init https://www.keil.com/pack/index.pidx
+          fi
+
+      - name: Build h750DCMI.Release+STM32H750VBTx
+        run: |
+          set -euo pipefail
+
+          cbuild h750DCMI.csolution.yml \
+            --context h750DCMI.Release+STM32H750VBTx \
+            --packs --frozen-packs --rebuild \
+            | tee build_firmware.log
+
+      - name: Write build info and job summary
+        run: |
+          set -euo pipefail
+
+          OUT_DIR="out/h750DCMI/STM32H750VBTx/Release"
+          SIZE_LINE="$(grep -E 'Program Size:' build_firmware.log | tail -n 1 | xargs || echo 'Program Size: N/A')"
+
+          {
+            echo "Commit:  ${GITHUB_SHA}"
+            echo "Ref:     ${GITHUB_REF}"
+            echo "Run:     ${GITHUB_RUN_NUMBER} (attempt ${GITHUB_RUN_ATTEMPT})"
+            echo "Context: h750DCMI.Release+STM32H750VBTx"
+            echo "${SIZE_LINE}"
+            echo ""
+            ls -lh "${OUT_DIR}"/*.axf "${OUT_DIR}"/*.hex "${OUT_DIR}"/*.map 2>/dev/null || true
+          } > "${OUT_DIR}/build-info.txt"
+
+          {
+            echo "### Firmware Build Summary"
+            echo "- **Context:** \`h750DCMI.Release+STM32H750VBTx\`"
+            echo "- **Commit:** \`${GITHUB_SHA::7}\`"
+            echo "- **${SIZE_LINE}**"
+          } >> "${GITHUB_STEP_SUMMARY}"
+
+      - name: Upload firmware artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: h750DCMI-Release-${{ github.run_number }}
+          path: |
+            out/h750DCMI/STM32H750VBTx/Release/*.axf
+            out/h750DCMI/STM32H750VBTx/Release/*.hex
+            out/h750DCMI/STM32H750VBTx/Release/*.map
+            out/h750DCMI/STM32H750VBTx/Release/build-info.txt
+          if-no-files-found: error
+          retention-days: 30

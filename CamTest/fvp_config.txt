@@ -1,0 +1,4 @@
+fvp_mps2.mps2_visualisation.disable-visualisation=1
+fvp_mps2.telnetterminal0.start_telnet=0
+fvp_mps2.telnetterminal1.start_telnet=0
+fvp_mps2.telnetterminal2.start_telnet=0

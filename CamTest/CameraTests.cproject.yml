@@ -1,0 +1,32 @@
+project:
+
+  description: Unity-based unit tests for the camera OV7725 driver targeting FVP execution
+
+  packs:
+    - pack: Arm-Packs::Unity
+
+  layers:
+    - layer: ../h750DCMI/camera_ov7725/ov7725_core.clayer.yml
+
+  add-path:
+    - ./test
+
+  groups:
+    - group: Unit Tests
+      files:
+        - file: ./test/test_cam_frame_pool.c
+        - file: ./test/test_cam_service.c
+        - file: ./test/test_cam_types.c
+        - file: ./test/test_main.c
+        - file: ./test/test_mocks.c
+        - file: ./test/test_ov7725.c
+
+  components:
+    - component: ARM::CMSIS:CORE
+    - component: Device:Startup
+    - component: Test:Unity&Classic
+
+  output:
+    type:
+      - elf
+      - map
