@@ -11,6 +11,11 @@ Live camera capture is validated end-to-end on real hardware with an onboard **0
 
 ---
 
+▶️ **[WATCH HARDWARE DEMO ON YOUTUBE](https://youtu.be/IdcijMWd9PY)**
+
+[![STM32H750 OV7725 Camera Stack - Hardware Demo](https://img.youtube.com/vi/IdcijMWd9PY/maxresdefault.jpg)](https://youtu.be/IdcijMWd9PY)
+---
+
 ## Key Highlights & Design Goals
 
 * **Zero HAL in Camera Stack:** All MCU ports (`DCMI`, `DMAMUX1`, `DMA1_Stream0`, `I2C1` SCCB, `MCO1`/`TIM1` XCLK) are implemented directly against CMSIS register definitions (`stm32h750xx.h`).
