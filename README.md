@@ -4,6 +4,7 @@
 ![CMSIS-Toolbox](https://img.shields.io/badge/CMSIS--Toolbox-2.16.0-0091BD)
 [![Tests](https://img.shields.io/badge/Unity%20Tests-61%2F61%20PASS%20(FVP%20M7)-2EA44F)](https://github.com/DrGebb/STM32H750-OV7725-Camera-Stack/actions/runs/51585228539/attempts/1#summary-159436909970)
 ![Target](https://img.shields.io/badge/Target-STM32H750VBT6-03234B)
+[![License](https://img.shields.io/github/license/DrGebb/STM32H750-OV7725-Camera-Stack?style=flat-square)](LICENSE)
 
 A layered, hardware-independent **C11** camera core for the **OmniVision OV7725** CMOS camera sensor targeting the **STM32H750VBT6** (`WeAct MiniSTM32H750`) using **direct CMSIS register access (no HAL in the camera stack)**, **Keil RTX5 (CMSIS-RTOS2)**, **61 Unity unit tests running on Arm FVP Cortex-M7**, and a two-stage **GitHub Actions CI** pipeline.
 
