@@ -264,8 +264,6 @@ When redistributing source code or binaries, retain the applicable third-party l
 
 ### Prebuilt CI artifacts
 
-The `.axf`, `.hex`, `.map` (and `.bin`, if produced) artifacts uploaded by the GitHub Actions workflow are provided **as-is, for evaluation and non-commercial use only**.
-
 They were built with Arm Compiler for Embedded under the **MDK-Community non-commercial license** and contain linked runtime portions of RTX5 (Apache-2.0) and the Arm C library, which remain subject to their respective licenses.
 
 For commercial use, do not rely on prebuilt CI artifacts. Obtain an appropriate commercial Arm license (MDK Essential / Professional) and rebuild from source.
