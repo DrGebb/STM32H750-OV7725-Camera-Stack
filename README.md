@@ -247,34 +247,31 @@ Copyright (c) 2026 DrGebb
 The original code in this repository (`ov7725_core`, `st7735_corelayers`, STM32H750 ports, CamTest suite, scripts, and documentation) is released under the **MIT License**. See [LICENSE](LICENSE).
 
 ---
-
 ### Third-party components
 
 Build-time dependencies consumed via CMSIS Packs remain under their respective licenses and are not relicensed under MIT.
 
 | Component | Pack | License |
 |---|---|---|
-| CMSIS-Core / CMSIS-DSP | `ARM::CMSIS@6.4.0` | Apache-2.0 |
+| CMSIS-Core / CMSIS-RTOS2 API | `ARM::CMSIS@6.4.0` | Apache-2.0 |
 | CMSIS-RTOS2 (RTX5) | `ARM::CMSIS-RTX@5.9.1` | Apache-2.0 |
-| Unity test framework | `Arm-Packs::Unity@1.0.0` | Per-pack license |
-| STM32H7xx device headers & startup | `Keil::STM32H7xx_DFP@4.1.3` | Per-pack license (ST) |
+| Unity test framework | `Arm-Packs::Unity@1.0.0` | MIT |
+| STM32H7xx device support | `Keil::STM32H7xx_DFP@4.1.3` | Apache-2.0 (CMSIS add-ons), BSD-3-Clause (ST HAL) |
 | MPS2 Cortex-M7 BSP | `Keil::V2M-MPS2_CMx_BSP@1.8.2` | Per-pack license (Keil) |
+
+ST-generated files committed under `STM32CubeMX/` (including the startup code and LL drivers) remain under the licenses stated in their headers and accompanying `LICENSE` files.
 
 When redistributing source code or binaries, retain the applicable third-party license notices.
 
-### Prebuilt CI artifacts
-
-They were built with Arm Compiler for Embedded under the **MDK-Community non-commercial license** and contain linked runtime portions of RTX5 (Apache-2.0) and the Arm C library, which remain subject to their respective licenses.
-
-For commercial use, do not rely on prebuilt CI artifacts. Obtain an appropriate commercial Arm license (MDK Essential / Professional) and rebuild from source.
-
 ### Toolchain notice
 
-Built and tested with **Keil MDK v6 (CMSIS-Toolbox)** and **Arm Virtual Hardware (FVP)**.
+Built and tested with **Keil MDK v6 (CMSIS-Toolbox)**, **Arm Compiler for Embedded** and **Arm Virtual Hardware (FVP)**.
 
-The MDK build environment was used under the MDK-Community terms for non-commercial use. Commercial use requires an appropriate paid Arm license. Arm Virtual Hardware is subject to its separate EULA.
+The tools were used under the MDK-Community terms for non-commercial use. Commercial use requires an appropriate paid Arm license. Arm Virtual Hardware is subject to its separate EULA.
 
 - [Keil MDK](https://www.keil.arm.com/keil-mdk)
 - [Arm Virtual Hardware EULA](https://www.arm.com/company/policies/terms-and-conditions/arm-virtual-hardware-eula)
+
+No prebuilt firmware is distributed.
 
 This notice covers the build tools only and does not affect the license of the original code in this repository.
