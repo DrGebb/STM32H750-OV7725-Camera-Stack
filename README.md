@@ -178,7 +178,7 @@ Application / Consumers:  [ ST7735 Preview ]   [ Future: NN / USB / ETH ]
 
 ### GitHub Actions Workflow (`.github/workflows/ci.yml`)
 1. **Stage 1 — `Unit Tests (FVP Cortex-M7)`:** Builds `CameraTests.Debug+FVP_M7` via `cbuild --packs --frozen-packs --rebuild`, executes on `FVP_MPS2_Cortex-M7`, asserts zero `:FAIL` and valid `N Tests 0 Failures` + `OK` summary, converts output via `scripts/unity_to_junit.py`, publishes JUnit check report (`mikepenz/action-junit-report@v6`), and uploads logs/XML artifacts.
-2. **Stage 2 — `Build Firmware (STM32H750VBTx Release)`:** Runs **only if Stage 1 passes** (`needs: unit-tests`), builds `h750DCMI.Release+STM32H750VBTx`, writes `Program Size:` summary to `GITHUB_STEP_SUMMARY` and `build-info.txt`, and uploads `.axf`, `.hex`, `.map`, and `build-info.txt`.
+2. **Stage 2 — `Build Firmware (STM32H750VBTx Release)`:** Runs **only if Stage 1 passes** (`needs: unit-tests`), builds `h750DCMI.Release+STM32H750VBTx`, writes `Program Size:` summary to `GITHUB_STEP_SUMMARY` and `build-info.txt.
 
 ---
 
